@@ -86,7 +86,7 @@ export function FlashStyleHero() {
         <div className="fh__col fh__col--center">
           <div className="fh__phone-wrap">
             <img
-              src="/hero-phone-mockup.jpg"
+              src="/hero-phone-mockup.jpg?v=20261225"
               alt="SS Production House — Bhiwadi Graphic Design Studio"
               className="fh__phone-img"
               loading="eager"

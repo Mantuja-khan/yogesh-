@@ -285,8 +285,8 @@
   width: 100%;
   height: auto;
   display: block;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center bottom;
   /* Reduced height cap for cleaner desktop proportions */
   max-height: 420px;
   filter: drop-shadow(0 16px 40px rgba(28,39,82,0.14));
