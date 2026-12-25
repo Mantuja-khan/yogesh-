@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, Star } from "lucide-react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { portfolio } from "@/lib/portfolioData";
+import { submitNewsletterSubscription } from "@/lib/api";
 
 export function SiteFooter({ showDottedSquares = false }) {
   const [mounted, setMounted] = useState(false);
@@ -15,10 +16,16 @@ export function SiteFooter({ showDottedSquares = false }) {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleNewsletterSubmit = (e) => {
+  const handleNewsletterSubmit = async (e) => {
     e.preventDefault();
     const input = e.target.elements?.email;
     if (input && input.value) {
+      const email = input.value.trim();
+      try {
+        await submitNewsletterSubscription(email);
+      } catch (err) {
+        console.warn("[Newsletter] Network error:", err);
+      }
       alert("Thank you for subscribing to our weekly newsletter!");
       input.value = "";
     }

@@ -18,6 +18,12 @@ export default defineConfig({
   server: {
     port: 8080,
     host: true,
+    proxy: {
+      "/api": {
+        target: "http://localhost:5006",
+        changeOrigin: true,
+      },
+    },
   },
   build: {
     outDir: "dist",

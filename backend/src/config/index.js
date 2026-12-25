@@ -14,7 +14,10 @@ const smtpUser = process.env.SMTP_USER || "";
 
 export const config = {
   port: parseInt(process.env.PORT, 10) || 5006,
-  clientOrigins: (process.env.CLIENT_ORIGIN || "http://localhost:8080,http://localhost:5173")
+  domain: process.env.DOMAIN || "ssproductionhouse.in",
+  apiBaseUrl: process.env.API_BASE_URL || "https://ssproductionhouse.in",
+  apiKey: process.env.API_KEY || "ssprod_live_key_9812431600",
+  clientOrigins: (process.env.CLIENT_ORIGIN || "http://localhost:8080,http://localhost:5173,https://ssproductionhouse.in,https://www.ssproductionhouse.in")
     .split(",")
     .map((origin) => origin.trim()),
   notificationEmail: process.env.NOTIFICATION_EMAIL || smtpUser,

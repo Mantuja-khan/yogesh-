@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { CheckCircle2 } from "lucide-react";
+import { submitContactInquiry } from "@/lib/api";
 
 export function MeaningfulContactSection() {
   const [formData, setFormData] = useState({
@@ -26,18 +27,12 @@ export function MeaningfulContactSection() {
     }
     setIsLoading(true);
     try {
-      const response = await fetch(`${import.meta.env.VITE_BACKEND_URL || "http://localhost:5000"}/api/contact`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
-          source: "Contact Page - Footer Form",
-        }),
+      const response = await submitContactInquiry({
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        message: formData.message,
+        source: "Contact Page - Meaningful Contact Form",
       });
       const data = await response.json();
       if (response.ok) {

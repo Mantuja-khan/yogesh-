@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useLocation, Link } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ScrollRevealProvider } from "./components/ScrollRevealProvider";
 import { FloatingWhatsApp } from "./components/FloatingWhatsApp";
+import { CustomCursorDot } from "./components/CustomCursorDot";
 
 // Route Pages
 import HomePage from "./routes/index";
@@ -87,6 +88,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <FloatingWhatsApp />
+      <CustomCursorDot />
     </QueryClientProvider>
   );
 }
